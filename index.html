@@ -1,11 +1,53 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coming soon</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Jordyn's Study" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Jordyn's Study App</title>
+    <script type="module" crossorigin src="/jordyn-study/assets/index-CoWz0fS0.js"></script>
   </head>
-  <body>
-    <p>This site will be published after the source pull request is reviewed.</p>
+  <body style="margin: 0; background: #ffffff; color: #171717; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;">
+    <div id="root">
+      <main
+        style="max-width: 900px; margin: 0 auto; padding: 20px 20px 88px 20px; min-height: 100vh; box-sizing: border-box;"
+      >
+        <header style="margin-bottom: 16px;">
+          <h1 style="font-size: 28px; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.02em;">
+            Jordyn's Study App
+          </h1>
+          <p style="font-size: 14px; color: #555555; margin: 0; line-height: 1.45;">
+            One study spot for History, Bible, Science, ELA, and Math — learn, practice, and take quizzes and tests. Past tests live under Other Topics to Review.
+          </p>
+        </header>
+        <div
+          role="status"
+          aria-live="polite"
+          style="margin-top: 28px; padding: 36px 24px; border-radius: 16px; border: 2px solid #e5e5e5; background: #f3f3f3; text-align: center;"
+        >
+          <div style="font-size: 38px; margin-bottom: 10px;">📚</div>
+          <div style="font-size: 20px; font-weight: 700; color: #171717;">
+            Loading your study app…
+          </div>
+          <div style="font-size: 14px; color: #555555; margin-top: 8px;">
+            Checking for your saved progress so you can pick up right where you left off.
+          </div>
+        </div>
+      </main>
+      <div
+        data-testid="antigravity-badge"
+        aria-label="Antigravity version"
+        style="position: fixed; bottom: 10px; right: 12px; z-index: 1001; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; border: 1px solid #d4d4d4; background: rgba(255, 255, 255, 0.94); color: #444444; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);"
+      >
+        <span
+          aria-hidden="true"
+          style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 9999px; background: #1a6fcc; color: #ffffff; font-size: 11px; font-weight: 800; line-height: 1;"
+        >G</span>
+        <span>Antigravity version</span>
+      </div>
+    </div>
   </body>
 </html>
