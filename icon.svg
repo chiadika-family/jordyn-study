@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1A6FCC"/>
+  <circle cx="256" cy="256" r="196" fill="#0B4EA2"/>
+  <g>
+    <path d="M146 246 L128 150 L196 196 L256 118 L316 196 L384 150 L366 246 Z"
+          fill="#F5B700" stroke="#B07A00" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="146" y="240" width="220" height="34" rx="10" fill="#F5B700" stroke="#B07A00" stroke-width="8"/>
+    <circle cx="128" cy="142" r="17" fill="#F5B700" stroke="#B07A00" stroke-width="7"/>
+    <circle cx="384" cy="142" r="17" fill="#F5B700" stroke="#B07A00" stroke-width="7"/>
+    <circle cx="256" cy="104" r="19" fill="#F5B700" stroke="#B07A00" stroke-width="7"/>
+    <circle cx="256" cy="257" r="9" fill="#E11D48"/>
+    <circle cx="196" cy="257" r="7" fill="#1A6FCC"/>
+    <circle cx="316" cy="257" r="7" fill="#1A6FCC"/>
+  </g>
+  <text x="256" y="424" text-anchor="middle"
+        font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="170" font-weight="bold"
+        fill="#FFFFFF">J</text>
+</svg>
