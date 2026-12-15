@@ -1,69 +1,12 @@
-// Service worker for Jordyn's Study App (/jordyn-study/).
-// Cache-first for content-hashed assets and app icons; network-first with shell fallback for navigations.
-// All other requests (non-GET, cross-origin, unhashed files, other scopes) pass through untouched.
-const CACHE_VERSION = "jordyn-sw-v2";
-const CACHE_PREFIX = "jordyn-study-";
-const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
-const BASE_PATH = "/jordyn-study/";
-const HASHED_ASSET_RE = /^\/jordyn-study\/assets\/[^/]+-[A-Za-z0-9_-]{6,}\.(?:js|css|woff2?|ttf|otf)$/;
-const ICON_RE = /^\/jordyn-study\/(?:icon-[^/]+\.png|apple-touch-icon\.png|icon\.svg)$/;
-
-const isCacheable = (res) => Boolean(res && res.ok && res.status === 200 && res.type === "basic");
-const isCacheFirst = (p) => HASHED_ASSET_RE.test(p) || ICON_RE.test(p);
-const isShellPath = (p) => p === BASE_PATH || p === BASE_PATH + "index.html";
-
-self.addEventListener("install", () => {
-  self.skipWaiting();
-});
-
+// Jordyn's Study App moved to https://chiadika-kids-study-1a01dc.web.app/ (Dec 15, 2026).
+// This replaces the old /jordyn-study/ service worker: it clears the old app caches, unregisters itself,
+// and reloads open windows so they get the redirect page. It never touches localStorage (saved progress stays put).
+self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
-  if (!request || request.method !== "GET") return;
-
-  let url;
-  try {
-    url = new URL(request.url);
-  } catch {
-    return;
-  }
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
-
-  if (isCacheFirst(url.pathname)) {
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(request).then((cached) =>
-          cached || fetch(request).then((res) =>
-            isCacheable(res) ? cache.put(request, res.clone()).then(() => res, () => res) : res
-          )
-        )
-      )
-    );
-    return;
-  }
-
-  if (request.mode === "navigate" || isShellPath(url.pathname)) {
-    const shellKey = new URL(BASE_PATH, self.location.origin).href;
-    event.respondWith(
-      caches.open(CACHE_NAME).then((cache) =>
-        fetch(request)
-          .then((res) =>
-            isCacheable(res) && isShellPath(url.pathname)
-              ? cache.put(shellKey, res.clone()).then(() => res, () => res)
-              : res
-          )
-          .catch((err) => cache.match(shellKey).then((cached) => {
-            if (cached) return cached;
-            throw err;
-          }))
-      )
-    );
-  }
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith("jordyn-study-")).map((k) => caches.delete(k)));
+    await self.registration.unregister();
+    // No forced reload: the redirect page handles every navigation itself (network-first), and a reload would drop the #hash.
+  })());
 });

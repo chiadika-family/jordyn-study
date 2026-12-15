@@ -1,56 +1,44 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Jordyn's Study" />
-    <meta name="theme-color" content="#1A6FCC" />
-    <link rel="manifest" href="/jordyn-study/manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="/jordyn-study/icon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/jordyn-study/apple-touch-icon.png" />
-    <title>Jordyn's Study App</title>
-    <script type="module" crossorigin src="/jordyn-study/assets/index-BYDwq1OF.js"></script>
-  </head>
-  <body style="margin: 0; background: #ffffff; color: #171717; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;">
-    <div id="root">
-      <main
-        style="max-width: 900px; margin: 0 auto; padding: 20px 20px 88px 20px; min-height: 100vh; box-sizing: border-box;"
-      >
-        <header style="margin-bottom: 16px;">
-          <h1 style="font-size: 28px; font-weight: 800; margin: 0 0 6px 0; letter-spacing: -0.02em;">
-            Jordyn's Study App
-          </h1>
-          <p style="font-size: 14px; color: #555555; margin: 0; line-height: 1.45;">
-            One study spot for History, Bible, Science, ELA, and Math — learn, practice, and take quizzes and tests. Past tests live under Other Topics to Review.
-          </p>
-        </header>
-        <div
-          role="status"
-          aria-live="polite"
-          style="margin-top: 28px; padding: 36px 24px; border-radius: 16px; border: 2px solid #e5e5e5; background: #f3f3f3; text-align: center;"
-        >
-          <div style="font-size: 38px; margin-bottom: 10px;">📚</div>
-          <div style="font-size: 20px; font-weight: 700; color: #171717;">
-            Loading your study app…
-          </div>
-          <div style="font-size: 14px; color: #555555; margin-top: 8px;">
-            Checking for your saved progress so you can pick up right where you left off.
-          </div>
-        </div>
-      </main>
-      <div
-        data-testid="antigravity-badge"
-        aria-label="Antigravity version"
-        style="position: fixed; bottom: 10px; right: 12px; z-index: 1001; pointer-events: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; border: 1px solid #d4d4d4; background: rgba(255, 255, 255, 0.94); color: #444444; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);"
-      >
-        <span
-          aria-hidden="true"
-          style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 9999px; background: #1a6fcc; color: #ffffff; font-size: 11px; font-weight: 800; line-height: 1;"
-        >G</span>
-        <span>Antigravity version</span>
-      </div>
-    </div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jordyn's Study App has moved</title>
+<script>
+// Jordyn's Study App moved to Firebase Hosting on Dec 15, 2026.
+// Forward to the same page on the new site, keeping the path (minus /jordyn-study), the query (?family=test, ?approve=..., ?approvals=inbox, ?view=parent)
+// and the hash. Her progress, subject lock and plan live in the cloud save, which the new site loads on its own; nothing here is deleted,
+// so the old site's local copy stays on her device as a backup.
+(function () {
+  var NEW_ORIGIN = "https://chiadika-kids-study-1a01dc.web.app";
+  var path = location.pathname.replace(/^\/jordyn-study(\/|$)/, "/");
+  if (path.indexOf("/") !== 0) path = "/" + path;
+  var target = NEW_ORIGIN + path + location.search + location.hash;
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (r) { if (r.scope.indexOf("/jordyn-study/") !== -1) r.unregister(); });
+      }).catch(function () {});
+    }
+  } catch (e) {}
+  try {
+    // Clear the old app's offline caches (jordyn-study-*). localStorage is left alone.
+    if (window.caches && caches.keys) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("jordyn-study-") === 0) caches.delete(k); }); }).catch(function () {});
+  } catch (e) {}
+  var link = document.getElementById && document.getElementById("go");
+  if (link) link.href = target;
+  location.replace(target);
+  window.__target = target;
+})();
+</script>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:32rem;margin:15vh auto;padding:0 1.25rem;text-align:center;color:#1a1a1a}a{display:inline-block;margin-top:1rem;padding:.8rem 1.4rem;border-radius:.8rem;background:#1A6FCC;color:#fff;text-decoration:none;font-weight:600}</style>
+</head>
+<body>
+<h1>Jordyn's Study App moved</h1>
+<p>Taking you to the new address now. Your progress comes with you.</p>
+<a id="go" href="https://chiadika-kids-study-1a01dc.web.app/">Open the study app</a>
+<script>try{document.getElementById("go").href=window.__target||document.getElementById("go").href;}catch(e){}</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://chiadika-kids-study-1a01dc.web.app/"></noscript>
+</body>
 </html>
